@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Task: 5W+1H News Analysis | Empathy at Eid</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #fef9e6 0%, #fff6e8 100%);
+            color: #1e2a2f;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+            position: relative;
+        }
+
+        /* background subtle pattern */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#f3d9b1 1px, transparent 1px);
+            background-size: 28px 28px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ----- LOADING SCREEN (Overlay) ----- */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2b2e1e, #1e3a2f);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            backdrop-filter: blur(4px);
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+            color: #fff3e0;
+        }
+
+        .loading-message {
+            background: rgba(0,0,0,0.4);
+            padding: 2rem 2rem;
+            border-radius: 3rem;
+            max-width: 90%;
+            animation: fadeSlide 0.8s infinite alternate;
+            border: 1px solid #ffdd99;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+        }
+
+        .loading-message i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ffcd7e;
+        }
+
+        .praise-text {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin: 0.5rem 0;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .sub-praise {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 0.8rem;
+        }
+
+        @keyframes fadeSlide {
+            0% { transform: translateY(0px); opacity: 0.8; }
+            100% { transform: translateY(-10px); opacity: 1; }
+        }
+
+        /* hilangkan scroll saat loading */
+        .no-scroll {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* ----- hero section dengan credit bayangan kedip ----- */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 1rem 1.8rem;
+            background: rgba(255, 248, 235, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 3rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255,255,240,0.8);
+            border: 1px solid rgba(255,215,150,0.5);
+        }
+
+        .greeting-badge {
+            display: inline-block;
+            background: #2c6e49;
+            color: #ffefcf;
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #b4652a, #e09d3e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 0.5rem 0 0.75rem;
+            letter-spacing: -0.3px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 1rem;
+            color: #3b3a30;
+            font-weight: 500;
+        }
+
+        /* CREATOR CREDIT with PULSING SHADOW (kedap kedip) dan telegram */
+        .creator-credit {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #2d2b26cc;
+            backdrop-filter: blur(12px);
+            padding: 0.7rem 1.8rem;
+            border-radius: 80px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff2df;
+            margin-top: 0.8rem;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+            animation: shadowPulse 1.4s infinite ease-in-out;
+            border: 1px solid rgba(255,215,130,0.6);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .creator-credit i {
+            font-size: 1.3rem;
+            color: #ffb347;
+        }
+
+        .telegram-contact {
+            background: #0088cc20;
+            border-radius: 40px;
+            padding: 0.2rem 0.9rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(2px);
+            margin-left: 6px;
+        }
+
+        .telegram-contact i {
+            color: #26a5e4;
+            font-size: 1rem;
+        }
+
+        @keyframes shadowPulse {
+            0% {
+                text-shadow: 0 0 0px #ffb347, 0 0 0px #ffa559;
+                box-shadow: 0 8px 18px rgba(0,0,0,0.2), 0 0 0px #ffc107;
+            }
+            50% {
+                text-shadow: 0 0 8px #ffcd7e, 0 0 12px #ffb347;
+                box-shadow: 0 8px 22px rgba(0,0,0,0.25), 0 0 12px #ffbb4d;
+            }
+            100% {
+                text-shadow: 0 0 0px #ffb347, 0 0 0px #ffa559;
+                box-shadow: 0 8px 18px rgba(0,0,0,0.2), 0 0 0px #ffc107;
+            }
+        }
+
+        /* card style */
+        .card {
+            background: rgba(255, 253, 248, 0.95);
+            border-radius: 2rem;
+            box-shadow: 0 18px 35px -12px rgba(0, 0, 0, 0.12);
+            padding: 1.6rem 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.25s;
+            border: 1px solid rgba(226, 184, 106, 0.3);
+            backdrop-filter: blur(2px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 40px -14px rgba(0, 0, 0, 0.2);
+            border-color: #e2b04e;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid #e4932e;
+            padding-left: 1rem;
+            color: #2c3e2b;
+        }
+
+        .section-title i {
+            color: #d97a1c;
+            font-size: 1.6rem;
+        }
+
+        .news-meta {
+            background: #f9efdd;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+
+        .news-link {
+            word-break: break-all;
+            background: #fff1e0;
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+            display: inline-block;
+            font-family: monospace;
+            margin-top: 8px;
+        }
+
+        .news-link a {
+            color: #b85c1a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .news-link a:hover {
+            text-decoration: underline;
+        }
+
+        blockquote {
+            background: #fef5e9;
+            border-left: 6px solid #f7b05e;
+            padding: 1rem 1.5rem;
+            border-radius: 1.2rem;
+            font-style: normal;
+            font-weight: 500;
+            color: #2b2b28;
+            margin: 1.2rem 0;
+            box-shadow: inset 0 1px 3px #0001, 0 2px 5px #0001;
+        }
+
+        .qa-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .qa-card {
+            background: #ffffffdb;
+            backdrop-filter: blur(2px);
+            border-radius: 1.5rem;
+            padding: 1.4rem;
+            transition: all 0.2s;
+            box-shadow: 0 6px 12px -6px rgba(0, 0, 0, 0.08);
+            border: 1px solid #ffe1b3;
+        }
+
+        .qa-card:hover {
+            background: white;
+            border-color: #e2a14a;
+        }
+
+        .question {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: #b55318;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px dashed #fad6a5;
+            padding-bottom: 8px;
+        }
+
+        .question i {
+            font-size: 1.4rem;
+            width: 1.8rem;
+            color: #e3822c;
+        }
+
+        .answer {
+            font-size: 1rem;
+            line-height: 1.45;
+            color: #1e3a2f;
+            padding-left: 0.5rem;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .answer i {
+            margin-right: 6px;
+            color: #5f8b4c;
+            font-size: 0.9rem;
+        }
+
+        .badge-icon {
+            background: #ffefcf;
+            border-radius: 40px;
+            padding: 0.2rem 1rem;
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #a65d2a;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.2rem;
+            font-size: 0.9rem;
+            background: #2f2e28cc;
+            backdrop-filter: blur(4px);
+            border-radius: 3rem;
+            color: #fbe8c9;
+        }
+
+        .glow-title {
+            text-shadow: 0 2px 5px rgba(226, 142, 48, 0.3);
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 1rem;
+            }
+            .card {
+                padding: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .creator-credit {
+                font-size: 0.9rem;
+                padding: 0.5rem 1.2rem;
+                gap: 8px;
+            }
+            .qa-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 1.4rem;
+            }
+            .praise-text {
+                font-size: 1.4rem;
+            }
+        }
+
+        .empathy-highlight {
+            animation: softPulse 2s infinite;
+            font-weight: 700;
+        }
+
+        @keyframes softPulse {
+            0% { text-shadow: 0 0 0px #e6b86e; }
+            70% { text-shadow: 0 0 4px #ffb347, 0 0 1px #ff9f2e; }
+            100% { text-shadow: 0 0 0px #e6b86e; }
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, #f7d9a0, transparent);
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOADING SCREEN dengan pesan pujian berganti (1 detik) -->
+<div id="loadingScreen" class="loading-screen">
+    <div class="loading-message">
+        <i class="fas fa-chalkboard-user"></i>
+        <div id="praiseDynamic" class="praise-text">🌸 Guruku luar biasa!</div>
+        <div class="sub-praise"><i class="fas fa-heart"></i> Terima kasih atas ilmunya</div>
+    </div>
+</div>
+
+<div class="container" id="mainContent" style="opacity:0; transition: opacity 0.5s ease;">
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <div class="greeting-badge">
+            <i class="fas fa-star-of-life"></i> ASSIGNMENT MASTERPIECE <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h1>📰 5W + 1H <span style="color:#b6692a;">News Detective</span></h1>
+        <p>Reading comprehension • Question crafting • Real news insight</p>
+        <p style="font-size:0.9rem; margin-top:6px;">✨ <strong>Eid al-Fitr & Empathy</strong> – a powerful news analysis ✨</p>
+        
+        <!-- CREDIT DENGAN BAYANGAN KEDAP KEDIP & TELEGRAM -->
+        <div class="creator-credit">
+            <i class="fas fa-feather-alt"></i> By Fauzan
+            <i class="fas fa-paper-plane"></i>
+            <span class="telegram-contact">
+                <i class="fab fa-telegram"></i> Contact: @FaUzAn_0605
+            </span>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.85rem; color:#7f6b48;"><i class="fas fa-lightbulb"></i> “Learn news, build empathy, master 5W+1H”</p>
+    </div>
+
+    <!-- CARD UTAMA: BERITA YANG DIPILIH -->
+    <div class="card">
+        <div class="section-title">
+            <i class="fas fa-newspaper"></i> 
+            <span>📌 Chosen News – Breaking Insight</span>
+        </div>
+        <div class="news-meta">
+            <div><i class="fas fa-tag"></i> <strong>News Title:</strong> Minister Umar urges Muslims to strengthen empathy at Eid</div>
+            <div style="margin-top: 6px;"><i class="fas fa-globe"></i> <strong>Source:</strong> ANTARA News (en.antaranews.com) – official Indonesian news agency</div>
+            <div class="news-link">
+                <i class="fas fa-link"></i> 
+                <a href="https://en.antaranews.com/news/409506/minister-umar-urges-muslims-to-strengthen-empathy-at-eid" target="_blank" rel="noopener noreferrer">
+                    https://en.antaranews.com/news/409506/minister-umar-urges-muslims-to-strengthen-empathy-at-eid
+                </a>
+            </div>
+            <div style="margin-top: 10px;"><i class="far fa-calendar-alt"></i> <strong>Published:</strong> March 22, 2026 | Eid al-Fitr 2026: March 21</div>
+        </div>
+
+        <div><i class="fas fa-quote-left" style="color:#e4932e; font-size:1.2rem;"></i> <strong>Copied News Text (key excerpt from ANTARA):</strong></div>
+        <blockquote>
+            "Religious Affairs Minister Nasaruddin Umar encouraged Muslims to use Eid al-Fitr as an opportunity to strengthen empathy and social awareness. 
+            He said Ramadan is not only about fasting but also about building a caring and empathetic character. 
+            'Fasting is a process of building social awareness. Behind the hunger and thirst lies a message about empathy for others and concern for those in need,' 
+            he said in a statement in Jakarta on Sunday. He added that takbir recitations marking the end of Ramadan symbolize spiritual achievement. 
+            'True victory is not merely returning to daily routines, but maintaining piety.' Umar said Eid al-Fitr is also a moment to promote kindness 
+            and seek blessings, which come to those who open their hearts and benefit others. He urged Muslims to maintain the values practiced during Ramadan, 
+            including discipline, honesty, and care, in their daily lives. Eid al-Fitr falls on March 21 this year."
+        </blockquote>
+        <div class="badge-icon"><i class="fas fa-check-circle"></i> Valid News Source • Language: English • Category: Social/Religious</div>
+    </div>
+
+    <!-- 5W + 1H SECTION: QUESTIONS & ANSWERS -->
+    <div class="card">
+        <div class="section-title">
+            <i class="fas fa-question-circle"></i>
+            <span>🔍 5W + 1H Analysis – Complete Breakdown</span>
+        </div>
+        <p style="margin-bottom: 1.2rem; color: #3c4b3a;"><i class="fas fa-brain"></i> <strong>Comprehension practice:</strong> Each question explores key news dimensions. Based on minister's statement and Eid context.</p>
+        
+        <div class="qa-grid">
+            <div class="qa-card">
+                <div class="question"><i class="fas fa-bolt"></i> WHAT happened?</div>
+                <div class="answer"><i class="fas fa-arrow-right"></i> Religious Affairs Minister Nasaruddin Umar urged Muslims to strengthen empathy and social awareness during Eid al-Fitr. He emphasized that Ramadan builds caring character and that true victory is maintaining piety.</div>
+            </div>
+            <div class="qa-card">
+                <div class="question"><i class="fas fa-users"></i> WHO was involved / affected?</div>
+                <div class="answer"><i class="fas fa-arrow-right"></i> Minister Nasaruddin Umar delivered the message. The target is all Muslims in Indonesia, especially those celebrating Eid al-Fitr, encouraging them to practice empathy and kindness.</div>
+            </div>
+            <div class="qa-card">
+                <div class="question"><i class="far fa-clock"></i> WHEN did it happen?</div>
+                <div class="answer"><i class="fas fa-arrow-right"></i> The minister made the statement on Sunday, March 22, 2026, in reference to Eid al-Fitr which fell on March 21, 2026 (1 Syawal 1447 H).</div>
+            </div>
+            <div class="qa-card">
+                <div class="question"><i class="fas fa-map-marker-alt"></i> WHERE did it happen?</div>
+                <div class="answer"><i class="fas fa-arrow-right"></i> The statement was released in Jakarta, Indonesia, as part of national Eid guidance. The message resonates across the country.</div>
+            </div>
+            <div class="qa-card">
+                <div class="question"><i class="fas fa-lightbulb"></i> WHY did this happen / why urged?</div>
+                <div class="answer"><i class="fas fa-arrow-right"></i> To remind Muslims that fasting instills empathy and social awareness. The minister stressed that Eid is not just celebration but a moment to maintain piety, care for others, and strengthen social solidarity.</div>
+            </div>
+            <div class="qa-card">
+                <div class="question"><i class="fas fa-hand-sparkles"></i> HOW did people respond / how to act?</div>
+                <div class="answer"><i class="fas fa-arrow-right"></i> Muslims are encouraged to maintain discipline, honesty, and caring values learned in Ramadan. They should use Eid to promote kindness, open their hearts, and benefit others — building empathy in daily life.</div>
+            </div>
+        </div>
+        <hr>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-top: 0.5rem;">
+            <div><i class="fas fa-star" style="color:#f3b33d;"></i> <strong>Learning point:</strong> Empathy is the core of Eid victory.</div>
+            <div class="badge-icon"><i class="fas fa-chalkboard-user"></i> Task: 5W+1H mastered!</div>
+        </div>
+    </div>
+
+    <!-- BONUS: INSPIRATIONAL QUOTE + GOAL -->
+    <div class="card" style="background: linear-gradient(115deg, #fff9f0, #fff4e5);">
+        <div class="section-title">
+            <i class="fas fa-heartbeat"></i>
+            <span>🌙 Reflection & Practice Goals</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;">
+            <div style="flex: 1; min-width: 200px;">
+                <i class="fas fa-check-double" style="color:#f09b42;"></i> <strong>Reading comprehension</strong><br>
+                <span style="font-size:0.9rem;">Understanding religious & social news in English.</span>
+            </div>
+            <div style="flex: 1; min-width: 200px;">
+                <i class="fas fa-pen-fancy"></i> <strong>Formulating questions</strong><br>
+                <span style="font-size:0.9rem;">5W+1H structure enhances curiosity & analysis.</span>
+            </div>
+            <div style="flex: 1; min-width: 200px;">
+                <i class="fas fa-newspaper"></i> <strong>Real-world news literacy</strong><br>
+                <span style="font-size:0.9rem;">ANTARA credible source – Minister’s empathy message.</span>
+            </div>
+        </div>
+        <div style="margin-top: 1.2rem; text-align: center; font-weight: 600; background: #f7e7cf; border-radius: 2rem; padding: 0.5rem;">
+            💡 <span class="empathy-highlight">“True victory is maintaining piety & caring for others”</span> — Minister Nasaruddin Umar
+        </div>
+    </div>
+
+    <!-- FOOTER: COPYRIGHT 2026 -->
+    <div class="footer-note">
+        <i class="far fa-copyright"></i> 2026 Fauzan — All rights reserved.
+    </div>
+</div>
+
+<script>
+    // Kumpulan kata pujian untuk guru yang berbeda-beda (bersifat terima kasih dan 'guruku pintar')
+    const praiseList = [
+        "✨ Terima kasih guru hebat! ✨",
+        "📚 Guruku pintar, penuh inspirasi!",
+        "🌻 Terima kasih atas cahaya ilmu, Guru!",
+        "🍎 Guruku luar biasa – pintar dan sabar!",
+        "💡 Terima kasih, guruku yang cerdas!",
+        "🌟 Guru pintar, kami bangga padamu!",
+        "💖 Terima kasih selalu membimbing kami!",
+        "🧠 Guruku jenius dan penuh kasih!",
+        "🏆 Terima kasih guru, panutan kami!",
+        "🌸 Guruku pintar, terima kasih ilmunya!"
+    ];
+
+    let index = 0;
+    const praiseElement = document.getElementById('praiseDynamic');
+    const loadingDiv = document.getElementById('loadingScreen');
+    const mainContainer = document.getElementById('mainContent');
+    
+    // Mengganti teks pujian setiap 130ms selama 1 detik
+    const interval = setInterval(() => {
+        if (index < praiseList.length) {
+            praiseElement.textContent = praiseList[index];
+            index++;
+        } else {
+            index = 0;
+            praiseElement.textContent = praiseList[index];
+            index++;
+        }
+    }, 130);
+    
+    // Setelah 1 detik, loading screen fade out dan tampilkan konten
+    setTimeout(() => {
+        clearInterval(interval);
+        loadingDiv.style.opacity = '0';
+        loadingDiv.style.visibility = 'hidden';
+        mainContainer.style.opacity = '1';
+        document.body.classList.remove('no-scroll');
+        setTimeout(() => {
+            loadingDiv.style.display = 'none';
+        }, 600);
+    }, 1000);
+    
+    document.body.classList.add('no-scroll');
+    setTimeout(() => {
+        document.body.classList.remove('no-scroll');
+    }, 1100);
+</script>
+</body>
+</html>
